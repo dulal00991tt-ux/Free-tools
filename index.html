@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <!-- ===== BASIC SEO ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Tools | Age & BMI Calculator</title>
+    <meta name="description" content="ফ্রি অনলাইন টুলস: বয়স ক্যালকুলেটর, BMI ক্যালকুলেটর। Adsterra বিজ্ঞাপনের মাধ্যমে সাপোর্টেড।">
+
+    <!-- ===== GLOBAL CSS ===== -->
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:0;
+            padding:0;
+            text-align:center;
+        }
+        header{
+            background:#0d6efd;
+            color:#fff;
+            padding:15px;
+        }
+        .container{
+            max-width:520px;
+            margin:25px auto;
+            background:#fff;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        input{
+            width:90%;
+            padding:10px;
+            margin:8px 0;
+        }
+        button{
+            padding:10px 25px;
+            background:#198754;
+            color:#fff;
+            border:none;
+            cursor:pointer;
+            margin-top:8px;
+        }
+        .ad-box{
+            margin:20px auto;
+            padding:15px;
+            background:#eee;
+            border:1px dashed #999;
+            min-height:90px;
+        }
+        footer{
+            background:#111;
+            color:#ddd;
+            padding:20px;
+            font-size:14px;
+        }
+        footer p{
+            margin:6px 0;
+        }
+        @media(max-width:600px){
+            .container{
+                margin:15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== TOP BANNER AD ===== -->
+<div class="ad-box">
+    <!-- ADSTERRA TOP BANNER 728x90 -->
+    <p>Top Banner Ad</p>
+</div>
+
+<header>
+    <h2>Free Online Tools</h2>
+    <p>Age Calculator • BMI Calculator</p>
+</header>
+
+<!-- ===== AGE CALCULATOR ===== -->
+<div class="container">
+    <h2>বয়স ক্যালকুলেটর</h2>
+    <p>আপনার জন্ম তারিখ দিন</p>
+
+    <input type="date" id="dob">
+    <button onclick="calculateAge()">হিসাব করুন</button>
+    <h3 id="ageResult"></h3>
+
+    <div class="ad-box">
+        <!-- ADSTERRA NATIVE / IMAGE AD -->
+        <p>Native / Photo Ad</p>
+    </div>
+</div>
+
+<!-- ===== BMI CALCULATOR ===== -->
+<div class="container">
+    <h2>BMI ক্যালকুলেটর</h2>
+    <p>উচ্চতা ও ওজন দিন</p>
+
+    <input type="number" id="height" placeholder="উচ্চতা (cm)">
+    <input type="number" id="weight" placeholder="ওজন (kg)">
+    <button onclick="calculateBMI()">BMI হিসাব করুন</button>
+    <h3 id="bmiResult"></h3>
+
+    <div class="ad-box">
+        <!-- ADSTERRA IMAGE AD -->
+        <p>Photo Ad</p>
+    </div>
+</div>
+
+<!-- ===== MIDDLE BANNER AD ===== -->
+<div class="ad-box">
+    <!-- ADSTERRA BANNER 468x60 -->
+    <p>Middle Banner Ad</p>
+</div>
+
+<!-- ===== VIDEO AD ===== -->
+<div class="container">
+    <h2>ভিডিও বিজ্ঞাপন</h2>
+    <div class="ad-box" id="videoAd">
+        <!-- ADSTERRA VIDEO / VAST CODE -->
+        <p>Video Ad Slot</p>
+    </div>
+    <button onclick="showVideoAd()">ভিডিও দেখুন</button>
+</div>
+
+<!-- ===== DIRECT LINK AD ===== -->
+<div class="container">
+    <h2>Sponsored Link</h2>
+    <button onclick="openDirectLink()">স্পন্সরড লিংক ওপেন করুন</button>
+</div>
+
+<!-- ===== AD CONTROL ===== -->
+<div class="container">
+    <h2>Ad Control</h2>
+    <button onclick="toggleAds()">সব বিজ্ঞাপন ON / OFF</button>
+    <p id="adStatus">Ads: ON</p>
+</div>
+
+<!-- ===== PRIVACY POLICY ===== -->
+<div class="container">
+    <h2>Privacy Policy</h2>
+    <p>
+        আমরা ব্যবহারকারীর ব্যক্তিগত তথ্য সংগ্রহ করি না।
+        এই ওয়েবসাইটে তৃতীয় পক্ষের বিজ্ঞাপন (Adsterra)
+        ব্যবহার করা হয় যা কুকিজ ব্যবহার করতে পারে।
+    </p>
+</div>
+
+<!-- ===== TERMS ===== -->
+<div class="container">
+    <h2>Terms & Disclaimer</h2>
+    <p>
+        এই টুলগুলো শুধুমাত্র তথ্যগত উদ্দেশ্যে।
+        হিসাবগুলো আনুমানিক হতে পারে।
+    </p>
+</div>
+
+<footer>
+    <p>Free Online Tools Bangladesh</p>
+    <p>Age Calculator | BMI Calculator</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // AGE
+    function calculateAge(){
+        let dob = document.getElementById("dob").value;
+        if(!dob){ alert("তারিখ দিন"); return; }
+        let birth = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        document.getElementById("ageResult").innerText =
+            "আপনার বয়স: " + age + " বছর";
+    }
+
+    // BMI
+    function calculateBMI(){
+        let h = document.getElementById("height").value;
+        let w = document.getElementById("weight").value;
+        if(!h || !w){ alert("ডাটা দিন"); return; }
+        let bmi = (w / ((h/100)*(h/100))).toFixed(1);
+        document.getElementById("bmiResult").innerText =
+            "আপনার BMI: " + bmi;
+    }
+
+    // VIDEO
+    function showVideoAd(){
+        alert("এখানে Video Ad চলবে");
+    }
+
+    // DIRECT LINK
+    let clicked=false;
+    function openDirectLink(){
+        if(!clicked){
+            window.open("YOUR_ADSTERRA_DIRECT_LINK","_blank");
+            clicked=true;
+        }
+    }
+
+    // AD TOGGLE
+    let adsOn=true;
+    function toggleAds(){
+        adsOn=!adsOn;
+        document.querySelectorAll(".ad-box").forEach(ad=>{
+            ad.style.display = adsOn ? "block" : "none";
+        });
+        document.getElementById("adStatus").innerText =
+            "Ads: " + (adsOn ? "ON" : "OFF");
+    }
+</script>
+
+</body>
+  </html>
